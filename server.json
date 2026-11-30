@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.oystara/oystara",
+  "title": "Oystara",
+  "description": "Query partners, conversions and commissions across affiliate platforms (Rewardful, Tapfiliate, Tolt, FirstPromoter) via the Oystara API.",
+  "version": "0.1.1",
+  "websiteUrl": "https://oystara.com",
+  "repository": {
+    "url": "https://github.com/Oystara/oystara-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.oystara.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@oystara/mcp-server",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OYSTARA_API_KEY",
+          "description": "Oystara API key (oys_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
