@@ -112,8 +112,12 @@ async function handleMcp(req: IncomingMessage, res: ServerResponse, requestId: s
     }
   }
 
-  // Stateless: a fresh server + transport per request. Unauthenticated clients may
-  // complete initialize / tools/list; tool execution requires a bearer credential.
+  // No credential: answer 401 + WWW-Authenticate so MCP clients (Cursor, Claude, ...)
+  // discover the authorization server and start the OAuth flow. If we answered
+  // initialize anonymously they would show "Connected" and never sign in.
+  if (!authContext) return unauthorized(res);
+
+  // Stateless: a fresh server + transport per request.
   const server = createMcpServer(authContext, requestId);
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
